@@ -1,5 +1,5 @@
 
-import React, { useRef } from 'react'
+import React, { useRef, useState } from 'react'
 import {Link} from "react-router-dom"
 import DogrudaAci from "../assets/dogrudaAci2soru.png"
 import UcgendeAci from "../assets/UcgendeAcı2.png"
@@ -11,6 +11,26 @@ import { FaArrowLeft } from "react-icons/fa";
 import '../styles/AnalysisCard.css'
 const AnalysisCard = () => {
   const sliderRef=useRef(null)
+  const [isStart,setIsStart]=useState(true);
+  const [isEnd,setIsEnd]=useState(false);
+  const checkScroll=()=>{
+  const checkScrollLeft=sliderRef.current.scrollLeft
+  const checkWidthFull=sliderRef.current.scrollWidth
+  const checkWidthSeem=sliderRef.current.clientWidth
+  if (checkScrollLeft===0){
+      setIsStart(true)
+  }
+  else{
+    setIsStart(false)
+  }
+   if(checkScrollLeft+checkWidthSeem>=checkWidthFull){
+  setIsEnd(true)
+  }
+  else{
+    setIsEnd(false)
+  }
+  }
+ 
      const analizler = [
   {
     id: 1,
@@ -66,14 +86,14 @@ const AnalysisCard = () => {
   </p>
   <div className='flex justify-center items-center gap-6 w-full mt-4 p-5
   '>
-      <div onClick={()=>sliderRef.current.scrollBy({
-          left:-340,
+      <button disabled={isStart} onClick={()=>sliderRef.current.scrollBy({
+          left:-344,
           behavior:"smooth"
-        })} className='w-10 h-10 md:w-15 md:h-15 bg-olive-300 rounded-full flex justify-center items-center cursor-pointer'>
+        })} className='w-10 h-10 md:w-15 md:h-15 bg-olive-300 rounded-full flex justify-center items-center cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed'>
      
         <FaArrowLeft  className='font-bold text-olive-700 text-3xl'/>
-        </div>
-  <div ref={sliderRef} className=" flex-1 min-w-0 flex gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory items-center scrollbar-hidden">
+        </button>
+  <div ref={sliderRef} onScroll={checkScroll} className=" flex-1 min-w-0 flex gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory items-center scrollbar-hidden">
 {analizler.map((analiz) => (
   <div 
     key={analiz.id}
@@ -105,10 +125,10 @@ const AnalysisCard = () => {
   </div>
 ))}
   </div>
-   <div onClick={()=>sliderRef.current.scrollBy({
+   <button disabled={isEnd}  onClick={()=>sliderRef.current.scrollBy({
           left:344,
           behavior:"smooth"
-        })}   className='w-10 h-10 md:w-15 md:h-15 bg-olive-300 rounded-full flex justify-center items-center'><FaArrowRight className='font-bold text-olive-700 text-3xl' /></div>
+        })}   className='w-10 h-10 md:w-15 md:h-15 bg-olive-300 rounded-full flex justify-center items-center cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed'><FaArrowRight className='font-bold text-olive-700 text-3xl' /></button>
   </div>
   
     </div>
